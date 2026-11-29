@@ -53,9 +53,5 @@ internal static class Day31
         Console.WriteLine(string.Join(", ", flattenedWords));
         IEnumerable<char> flattenedChar = sentences.SelectMany(c => c);  // flattened list of characters
         Console.WriteLine(string.Join(", ", flattenedChar));
-
-
-      
-
     }
 }

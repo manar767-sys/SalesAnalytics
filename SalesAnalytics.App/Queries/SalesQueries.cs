@@ -8,6 +8,7 @@ public static class SalesQueries
 {
     public static IEnumerable<SaleSummary> GetSaleSummaries()
     {
+        //tast3 //day31
         return SampleData.Sales.Select(s => new SaleSummary(
             s.Id,
             SampleData.Customers.First(c => c.Id == s.CustomerId).Name,
