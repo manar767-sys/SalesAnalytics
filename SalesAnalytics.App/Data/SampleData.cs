@@ -38,22 +38,23 @@ public static class SampleData
     };
 
     // Dates span 2025 and 2026 so grouping by year works later.
+    // Sale(Id, CustomerId, ProductId, Quantity, UnitPrice, DiscountPercent, SaleDate)
     public static readonly List<Sale> Sales = new()
-    {
-        new Sale( 1, 1, 1, 1, new DateTime(2025, 11,  3)),
-        new Sale( 2, 1, 3, 2, new DateTime(2025, 12, 15)),
-        new Sale( 3, 2, 2, 1, new DateTime(2025, 12, 20)),
-        new Sale( 4, 3, 4, 3, new DateTime(2026,  1, 10)),
-        new Sale( 5, 2, 6, 1, new DateTime(2026,  1, 22)),
-        new Sale( 6, 4, 7, 4, new DateTime(2026,  2,  5)),
-        new Sale( 7, 1, 2, 2, new DateTime(2026,  2, 14)),
-        new Sale( 8, 5, 5, 2, new DateTime(2026,  3,  1)),
-        new Sale( 9, 3, 1, 1, new DateTime(2026,  3, 18)),
-        new Sale(10, 4, 8, 3, new DateTime(2026,  4,  2)),
-        new Sale(11, 2, 3, 5, new DateTime(2026,  4, 25)),
-        new Sale(12, 5, 4, 1, new DateTime(2026,  5,  9)),
-        new Sale(13, 3, 6, 2, new DateTime(2026,  6, 30)),
-        new Sale(14, 1, 7, 1, new DateTime(2026,  8, 12)),
-        new Sale(15, 4, 2, 1, new DateTime(2026, 10, 21))
-    };
+{
+    new Sale( 1, 1, 1, 1, 1150m,  0m, new DateTime(2025, 11,  3)),
+    new Sale( 2, 1, 3, 2,   20m,  0m, new DateTime(2025, 12, 15)),
+    new Sale( 3, 2, 2, 1,  150m, 10m, new DateTime(2025, 12, 20)),
+    new Sale( 4, 3, 4, 3,   45m,  0m, new DateTime(2026,  1, 10)),
+    new Sale( 5, 2, 6, 1,   80m,  5m, new DateTime(2026,  1, 22)),
+    new Sale( 6, 4, 7, 4,   25m,  0m, new DateTime(2026,  2,  5)),
+    new Sale( 7, 1, 2, 2,  150m, 10m, new DateTime(2026,  2, 14)),
+    new Sale( 8, 5, 5, 2,   35m,  0m, new DateTime(2026,  3,  1)),
+    new Sale( 9, 3, 1, 1, 1200m,  5m, new DateTime(2026,  3, 18)),
+    new Sale(10, 4, 8, 3,   30m,  0m, new DateTime(2026,  4,  2)),
+    new Sale(11, 2, 3, 5,   20m, 20m, new DateTime(2026,  4, 25)),
+    new Sale(12, 5, 4, 1,   45m,  0m, new DateTime(2026,  5,  9)),
+    new Sale(13, 3, 6, 2,   80m, 10m, new DateTime(2026,  6, 30)),
+    new Sale(14, 1, 7, 1,   25m,  0m, new DateTime(2026,  8, 12)),
+    new Sale(15, 4, 2, 1,  150m,  0m, new DateTime(2026, 10, 21))
+};
 }

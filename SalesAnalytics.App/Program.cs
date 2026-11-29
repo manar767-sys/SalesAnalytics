@@ -44,11 +44,12 @@ static void ShowCatalog()
 }
 static void ShowSales()
 {
-    Console.WriteLine($"{"Id",-4} {"Customer",-10} {"Product",-18} {"Qty",4} {"Date",12}");
-    Console.WriteLine(new string('-', 52));
+    Console.WriteLine($"{"Id",-4} {"Customer",-10} {"Product",-18} {"Qty",4} {"Total",10} {"Date",12}");
+    Console.WriteLine(new string('-', 62));
 
-    foreach (var s in SalesQueries.GetSaleSummaries())
+    foreach (var s in SalesQueries.GetSalesSortedByDateThenAmount())
     {
-        Console.WriteLine($"{s.SaleId,-4} {s.Customer,-10} {s.Product,-18} {s.Quantity,4} {s.SaleDate,12:yyyy-MM-dd}");
+        Console.WriteLine($"{s.SaleId,-4} {s.Customer,-10} {s.Product,-18} {s.Quantity,4} {s.Total,10:N2} {s.SaleDate,12:yyyy-MM-dd}");
     }
+
 }

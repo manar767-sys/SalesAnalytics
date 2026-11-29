@@ -27,8 +27,12 @@ public record Sale(
     int CustomerId,
     int ProductId,
     int Quantity,
-    DateTime SaleDate
-);
+    decimal UnitPrice,
+    decimal DiscountPercent,
+    DateTime SaleDate)
+{
+    public decimal Total => Quantity * UnitPrice * (1 - DiscountPercent / 100m);
+}
 public record CatalogItem(
     string Category, 
     string Product, 
@@ -38,4 +42,5 @@ public record SaleSummary(
     string Customer,
     string Product,
     int Quantity,
+    decimal Total,
     DateTime SaleDate);

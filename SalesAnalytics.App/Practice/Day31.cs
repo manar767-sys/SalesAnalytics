@@ -53,5 +53,15 @@ internal static class Day31
         Console.WriteLine(string.Join(", ", flattenedWords));
         IEnumerable<char> flattenedChar = sentences.SelectMany(c => c);  // flattened list of characters
         Console.WriteLine(string.Join(", ", flattenedChar));
+
+        //sorting task
+        IEnumerable<Customer> sortedByNames = SampleData.Customers
+        .OrderBy(c => c.Name);
+
+        IEnumerable<Product> sortedByPrice = SampleData.Products
+            .OrderByDescending(p => p.Price);
+
+        IEnumerable<Sale> sortedByDate = SampleData.Sales
+            .OrderByDescending(s => s.SaleDate);
     }
 }
