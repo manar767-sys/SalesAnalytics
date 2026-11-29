@@ -29,3 +29,4 @@ public record Sale(
     int Quantity,
     DateTime SaleDate
 );
+public record CatalogItem(string Category, string Product, decimal Price);

@@ -10,17 +10,6 @@ internal static class Day31
 {
     public static void Run()
     {
-        // SelectMany vs Select
-        var orders = new List<List<string>>
-        {
-            new() { "Laptop", "Mouse" },
-            new() { "Book" },
-            new() { "Lamp", "Mat", "Ball" }
-        };
-
-        IEnumerable<List<string>> nested = orders.Select(o => o);   // still nested
-        IEnumerable<string> flattened = orders.SelectMany(o => o);  // flattened
-
         // Select: customer names
         IEnumerable<string> names = SampleData.Customers
             .Select(c => c.Name);
@@ -33,16 +22,40 @@ internal static class Day31
         IEnumerable<CustomerSummary> customerSummaries = SampleData.Customers
             .Select(c => new CustomerSummary(c.Name, c.Email));
 
+
+        // SelectMany vs Select
+        var orders = new List<List<string>>
+        {
+            new() { "Laptop", "Mouse" },
+            new() { "Book" },
+            new() { "Lamp", "Mat", "Ball" }
+        };
+
+        IEnumerable<List<string>> nested = orders.Select(o => o);   // still nested
+        IEnumerable<string> flattened = orders.SelectMany(o => o);  // flattened
+ 
+
         //view nested list 
         foreach (var laptoplist in nested)
         {
             foreach(var lap in laptoplist)
             {
-                Console.WriteLine(lap);
+                //Console.WriteLine(lap);
             }
         }
         //view flattened list
-        Console.WriteLine(string.Join(", ", flattened));
-        Console.WriteLine($"count of nested lists is : {nested.Count()}");
+        //Console.WriteLine(string.Join(", ", flattened));
+        //Console.WriteLine($"count of nested lists is : {nested.Count()}");
+
+        var sentences = new[] { "linq is fun", "select many flattens" };
+
+        IEnumerable<string> flattenedWords = sentences.Select(c => c);  //  list of words
+        Console.WriteLine(string.Join(", ", flattenedWords));
+        IEnumerable<char> flattenedChar = sentences.SelectMany(c => c);  // flattened list of characters
+        Console.WriteLine(string.Join(", ", flattenedChar));
+
+
+      
+
     }
 }
