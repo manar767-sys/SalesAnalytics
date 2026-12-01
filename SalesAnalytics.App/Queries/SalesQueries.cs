@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using SalesAnalytics.App.Data;
+using static SalesAnalytics.App.Dtos;
 
 namespace SalesAnalytics.App.Queries;
 

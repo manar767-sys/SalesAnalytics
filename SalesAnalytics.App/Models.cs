@@ -1,9 +1,7 @@
-﻿
-
-using System;
-
+﻿using System;
 namespace SalesAnalytics.App;
 
+//==========================================================DOMAIN MODELS===========================================================
 public record Customer(
     int Id,
     string Name,
@@ -33,14 +31,4 @@ public record Sale(
 {
     public decimal Total => Quantity * UnitPrice * (1 - DiscountPercent / 100m);
 }
-public record CatalogItem(
-    string Category, 
-    string Product, 
-    decimal Price);
-public record SaleSummary(
-    int SaleId,
-    string Customer,
-    string Product,
-    int Quantity,
-    decimal Total,
-    DateTime SaleDate);
+
