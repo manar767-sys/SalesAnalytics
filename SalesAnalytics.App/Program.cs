@@ -1,4 +1,5 @@
 ﻿using System;
+using SalesAnalytics.App.Data;
 using SalesAnalytics.App.Practice;
 using SalesAnalytics.App.Queries;
 
@@ -8,8 +9,7 @@ internal class Program
 {
     static void Main()
     {
-        Day29.MultipleEnumeration();
-        Day29.PracticeProblems();
+        RunMenu();
     }
 
     static void RunMenu()
@@ -20,6 +20,8 @@ internal class Program
             Console.WriteLine("=== Sales Analytics Dashboard ===");
             Console.WriteLine("1. Product catalog by category");
             Console.WriteLine("2. Sales sorted by date, then amount");
+            Console.WriteLine("4. Top products");
+            Console.WriteLine("9. Practice: Day 29 demos");
             Console.WriteLine("0. Exit");
 
             int choice = ConsoleHelper.ReadIntInRange("Choose an option: ", 0, 9);
@@ -32,10 +34,16 @@ internal class Program
                 case 2:
                     ShowSales();
                     break;
+                case 4:
+                    ShowTopProducts();
+                    break;
+                case 9:
+                    Day29.Run();
+                    break;
                 case 0:
                     return;
                 default:
-                    Console.WriteLine("Unknown option.");
+                    Console.WriteLine("That option is not available yet.");
                     break;
             }
         }
@@ -60,6 +68,22 @@ internal class Program
         foreach (var s in SalesQueries.GetSalesSortedByDateThenAmount())
         {
             Console.WriteLine($"{s.SaleId,-4} {s.Customer,-10} {s.Product,-18} {s.Quantity,4} {s.Total,10:N2} {s.SaleDate,12:yyyy-MM-dd}");
+        }
+    }
+
+    static void ShowTopProducts()
+    {
+        int maxProducts = SampleData.Products.Count;
+        int count = ConsoleHelper.ReadIntInRange(
+            $"How many top products to show (1-{maxProducts})? ", 1, maxProducts);
+
+        Console.WriteLine();
+        Console.WriteLine($"{"Product",-18} {"Qty",5} {"Revenue",12}");
+        Console.WriteLine(new string('-', 37));
+
+        foreach (var t in ProductQueries.GetTopProducts(count))
+        {
+            Console.WriteLine($"{t.Product,-18} {t.QuantitySold,5} {t.Revenue,12:N2}");
         }
     }
 }

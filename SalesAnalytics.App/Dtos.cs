@@ -18,5 +18,10 @@ namespace SalesAnalytics.App
             int Quantity,
             decimal Total,
             DateTime SaleDate);
+
+        public record TopProduct(
+            string Product, 
+            int QuantitySold, 
+            decimal Revenue);
     }
 }
