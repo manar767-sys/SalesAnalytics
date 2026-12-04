@@ -6,7 +6,7 @@ using SalesAnalytics.App.Data;
 namespace SalesAnalytics.App.Practice;
 public record CustomerSummary(string Name, string Email);
 
-internal static class Day31
+internal static class Day31Day32
 {
     public static void Run()
     {
